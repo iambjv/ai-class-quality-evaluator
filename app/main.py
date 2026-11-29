@@ -23,7 +23,7 @@ from utils.file_handler import (
     FileValidationError,
     create_session_workspace,
     download_from_safe_url,
-    save_uploaded_bytes,
+    save_uploaded_stream,
 )
 from utils.media_processor import MediaProcessingError
 from utils.report_generator import generate_json_bytes, generate_pdf_bytes
@@ -284,9 +284,10 @@ def main() -> None:
             try:
                 if uploaded is not None:
                     on_progress("Validating and staging uploaded file securely...", 0.05)
-                    input_path = save_uploaded_bytes(
-                        uploaded.getvalue(),
+                    input_path = save_uploaded_stream(
+                        uploaded,
                         uploaded.name,
+                        uploaded.size,
                         workspace,
                         max_size_mb=max_size_mb,
                     )

@@ -92,6 +92,29 @@ def save_uploaded_bytes(
     return dest
 
 
+def save_uploaded_stream(
+    file_obj,
+    filename: str,
+    size_bytes: int,
+    workspace: SessionWorkspace,
+    max_size_mb: int = 500,
+    chunk_size: int = 4 * 1024 * 1024,
+) -> Path:
+    """Stream an uploaded file-like object to disk in chunks to minimize RAM usage."""
+    ext = validate_filename_and_size(filename, size_bytes, max_size_mb=max_size_mb)
+    dest = workspace.root_dir / f"recording{ext}"
+    if hasattr(file_obj, "seek"):
+        file_obj.seek(0)
+    with dest.open("wb") as out:
+        while True:
+            chunk = file_obj.read(chunk_size)
+            if not chunk:
+                break
+            out.write(chunk)
+    workspace.input_path = dest
+    return dest
+
+
 def _is_private_or_loopback_host(hostname: str) -> bool:
     """Block SSRF attempts against localhost, loopback, or private network ranges."""
     try:

@@ -99,25 +99,42 @@ def format_timestamp(seconds: float) -> str:
 
 
 def _analyze_acoustics(wav_path: Path) -> Tuple[float, float, float, int, int, float, float, Optional[float]]:
-    """Measure speaking/silence, pause distribution, energy dynamics, and SNR proxy."""
-    y, sr = sf.read(str(wav_path), dtype="float32")
-    if y.ndim > 1:
-        y = np.mean(y, axis=1)
+    """Measure speaking/silence, pause distribution, energy dynamics, and SNR proxy in low-memory chunks."""
+    info = sf.info(str(wav_path))
+    sr = info.samplerate or 16000
+    duration = float(info.frames / sr) if sr > 0 else 0.0
+    if duration <= 0:
+        return 0.0, 0.0, 0.0, 0, 0, 0.0, 0.0, None
 
-    duration = float(len(y) / sr) if sr > 0 else 0.0
-    if duration <= 0 or np.max(np.abs(y)) < 1e-6:
-        return duration, 0.0, duration, 0, 0, 0.0, 0.0, None
+    hop = 512
+    frame_len = 2048
+    # Stream 30-second blocks (~1.9 MB each) instead of loading entire WAV into RAM
+    block_frames = sr * 30
+    rms_chunks: List[np.ndarray] = []
+    peak_amp = 0.0
 
-    rms = librosa.feature.rms(y=y, frame_length=2048, hop_length=512)[0]
+    for block in sf.blocks(str(wav_path), blocksize=block_frames, dtype="float32", always_2d=True):
+        mono = np.mean(block, axis=1) if block.shape[1] > 1 else block[:, 0]
+        if len(mono) == 0:
+            continue
+        peak_amp = max(peak_amp, float(np.max(np.abs(mono))))
+        block_rms = librosa.feature.rms(y=mono, frame_length=frame_len, hop_length=hop, center=False)[0]
+        if len(block_rms) > 0:
+            rms_chunks.append(block_rms)
+
+    if peak_amp < 1e-6 or not rms_chunks:
+        return round(duration, 2), 0.0, round(duration, 2), 0, 0, 0.0, 0.0, None
+
+    rms = np.concatenate(rms_chunks)
     rms_mean = float(np.mean(rms))
     rms_std = float(np.std(rms))
 
-    # Adaptive speech/silence threshold using 25th percentile noise floor
+    # Adaptive speech/silence threshold using 20th percentile noise floor
     noise_floor = float(np.percentile(rms, 20))
     speech_thresh = max(noise_floor * 2.5, 0.008)
     speech_frames = rms > speech_thresh
 
-    frame_dur = 512 / sr
+    frame_dur = hop / sr
     speaking_dur = float(np.sum(speech_frames) * frame_dur)
     silence_dur = max(0.0, duration - speaking_dur)
 
