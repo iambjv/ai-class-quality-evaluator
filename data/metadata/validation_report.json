@@ -1,0 +1,414 @@
+{
+  "total_recordings": 12,
+  "labelled_recordings": 10,
+  "accuracy_exact": 0.2,
+  "limitation_note": "Only 10 labelled recordings are present across categories; this sample size is too small for statistically significant validation.",
+  "records": [
+    {
+      "folder": "average",
+      "expected_category": "Average",
+      "filename": "B435 Intermediate Part  - 2026-08-28.mp4",
+      "duration_seconds": 2273.69,
+      "resolution": "1920x1080",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 51.29,
+      "has_vtt": true,
+      "predicted_category": "Good",
+      "weighted_score": 6.71,
+      "correct": false,
+      "dimension_scores": {
+        "Teaching clarity": 6.2,
+        "Student engagement": 5.8,
+        "Lesson structure": 7.3,
+        "Communication": 6.8,
+        "Content quality": 8.1,
+        "Visual presentation": 6.7
+      },
+      "audio_metrics": {
+        "speaking_ratio": 0.47,
+        "speech_pace_wpm": 187.6,
+        "questions_per_minute": 3.27,
+        "greeting_detected": true,
+        "homework_or_conclusion_detected": true,
+        "snr_proxy_db": 81.3
+      },
+      "video_metrics": {
+        "mean_brightness": 67.9,
+        "dark_frame_ratio": 0.083,
+        "screen_share_or_slide_ratio": 0.0,
+        "visual_change_score": 0.458
+      }
+    },
+    {
+      "folder": "average",
+      "expected_category": "Average",
+      "filename": "B516 Beginner Part  - 2026-09-03.mp4",
+      "duration_seconds": 2616.28,
+      "resolution": "1920x1080",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 324.6,
+      "has_vtt": true,
+      "predicted_category": "Good",
+      "weighted_score": 6.95,
+      "correct": false,
+      "dimension_scores": {
+        "Teaching clarity": 6.8,
+        "Student engagement": 7.1,
+        "Lesson structure": 7.3,
+        "Communication": 6.8,
+        "Content quality": 8.1,
+        "Visual presentation": 5.0
+      },
+      "audio_metrics": {
+        "speaking_ratio": 0.393,
+        "speech_pace_wpm": 167.7,
+        "questions_per_minute": 3.9,
+        "greeting_detected": true,
+        "homework_or_conclusion_detected": true,
+        "snr_proxy_db": 63.9
+      },
+      "video_metrics": {
+        "mean_brightness": 52.4,
+        "dark_frame_ratio": 0.0,
+        "screen_share_or_slide_ratio": 0.0,
+        "visual_change_score": 0.409
+      }
+    },
+    {
+      "folder": "demo",
+      "expected_category": "Unlabelled (Demo)",
+      "filename": "Demo  malayalam.mp4",
+      "duration_seconds": 3102.25,
+      "resolution": "1920x1080",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 127.5,
+      "has_vtt": true
+    },
+    {
+      "folder": "demo",
+      "expected_category": "Unlabelled (Demo)",
+      "filename": "Demo english.mp4",
+      "duration_seconds": 2643.54,
+      "resolution": "1920x1080",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 160.26,
+      "has_vtt": true
+    },
+    {
+      "folder": "excellent",
+      "expected_category": "Excellent",
+      "filename": "B472 intermediate Part  - 2026-08-24.mp4",
+      "duration_seconds": 3359.28,
+      "resolution": "1920x1080",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 217.08,
+      "has_vtt": true,
+      "predicted_category": "Excellent",
+      "weighted_score": 8.31,
+      "correct": true,
+      "dimension_scores": {
+        "Teaching clarity": 6.4,
+        "Student engagement": 10.0,
+        "Lesson structure": 9.4,
+        "Communication": 8.8,
+        "Content quality": 8.1,
+        "Visual presentation": 7.7
+      },
+      "audio_metrics": {
+        "speaking_ratio": 0.672,
+        "speech_pace_wpm": 192.2,
+        "questions_per_minute": 4.8,
+        "greeting_detected": true,
+        "homework_or_conclusion_detected": true,
+        "snr_proxy_db": 59.8
+      },
+      "video_metrics": {
+        "mean_brightness": 85.4,
+        "dark_frame_ratio": 0.0,
+        "screen_share_or_slide_ratio": 0.0,
+        "visual_change_score": 0.353
+      }
+    },
+    {
+      "folder": "excellent",
+      "expected_category": "Excellent",
+      "filename": "B491 Beginner Part  - 2026-06-29.mp4",
+      "duration_seconds": 3231.08,
+      "resolution": "1920x1030",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 175.38,
+      "has_vtt": true,
+      "predicted_category": "Excellent",
+      "weighted_score": 8.0,
+      "correct": true,
+      "dimension_scores": {
+        "Teaching clarity": 6.8,
+        "Student engagement": 10.0,
+        "Lesson structure": 9.4,
+        "Communication": 8.8,
+        "Content quality": 8.1,
+        "Visual presentation": 3.5
+      },
+      "audio_metrics": {
+        "speaking_ratio": 0.6,
+        "speech_pace_wpm": 173.4,
+        "questions_per_minute": 4.25,
+        "greeting_detected": true,
+        "homework_or_conclusion_detected": true,
+        "snr_proxy_db": 63.3
+      },
+      "video_metrics": {
+        "mean_brightness": 74.7,
+        "dark_frame_ratio": 0.333,
+        "screen_share_or_slide_ratio": 0.0,
+        "visual_change_score": 0.354
+      }
+    },
+    {
+      "folder": "good",
+      "expected_category": "Good",
+      "filename": "B435 intermediate Part  - 2026-07-25.mp4",
+      "duration_seconds": 2668.37,
+      "resolution": "1920x1080",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 73.9,
+      "has_vtt": true,
+      "predicted_category": "Average",
+      "weighted_score": 5.94,
+      "correct": false,
+      "dimension_scores": {
+        "Teaching clarity": 5.5,
+        "Student engagement": 4.1,
+        "Lesson structure": 7.3,
+        "Communication": 6.0,
+        "Content quality": 7.2,
+        "Visual presentation": 6.7
+      },
+      "audio_metrics": {
+        "speaking_ratio": 0.311,
+        "speech_pace_wpm": 194.7,
+        "questions_per_minute": 1.62,
+        "greeting_detected": true,
+        "homework_or_conclusion_detected": true,
+        "snr_proxy_db": 98.1
+      },
+      "video_metrics": {
+        "mean_brightness": 66.4,
+        "dark_frame_ratio": 0.0,
+        "screen_share_or_slide_ratio": 0.083,
+        "visual_change_score": 0.327
+      }
+    },
+    {
+      "folder": "good",
+      "expected_category": "Good",
+      "filename": "B552 Beginner Part  - 2026-09-02.mp4",
+      "duration_seconds": 2749.48,
+      "resolution": "1920x1080",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 124.71,
+      "has_vtt": true,
+      "predicted_category": "Excellent",
+      "weighted_score": 8.2,
+      "correct": false,
+      "dimension_scores": {
+        "Teaching clarity": 6.8,
+        "Student engagement": 8.9,
+        "Lesson structure": 9.4,
+        "Communication": 8.8,
+        "Content quality": 8.1,
+        "Visual presentation": 7.7
+      },
+      "audio_metrics": {
+        "speaking_ratio": 0.577,
+        "speech_pace_wpm": 171.0,
+        "questions_per_minute": 4.98,
+        "greeting_detected": true,
+        "homework_or_conclusion_detected": true,
+        "snr_proxy_db": 63.8
+      },
+      "video_metrics": {
+        "mean_brightness": 80.4,
+        "dark_frame_ratio": 0.0,
+        "screen_share_or_slide_ratio": 0.0,
+        "visual_change_score": 0.268
+      }
+    },
+    {
+      "folder": "quality issue",
+      "expected_category": "Poor",
+      "filename": "B392 Beginner Part  - 2026-09-02.mp4",
+      "duration_seconds": 3627.84,
+      "resolution": "1920x1080",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 157.21,
+      "has_vtt": true,
+      "predicted_category": "Good",
+      "weighted_score": 7.3,
+      "correct": false,
+      "dimension_scores": {
+        "Teaching clarity": 7.6,
+        "Student engagement": 7.1,
+        "Lesson structure": 8.3,
+        "Communication": 6.8,
+        "Content quality": 8.1,
+        "Visual presentation": 5.0
+      },
+      "audio_metrics": {
+        "speaking_ratio": 0.451,
+        "speech_pace_wpm": 175.4,
+        "questions_per_minute": 3.41,
+        "greeting_detected": true,
+        "homework_or_conclusion_detected": true,
+        "snr_proxy_db": 66.0
+      },
+      "video_metrics": {
+        "mean_brightness": 53.6,
+        "dark_frame_ratio": 0.0,
+        "screen_share_or_slide_ratio": 0.0,
+        "visual_change_score": 0.277
+      }
+    },
+    {
+      "folder": "quality issue",
+      "expected_category": "Poor",
+      "filename": "B441 Beginner Part  - 2026-08-26.mp4",
+      "duration_seconds": 5366.12,
+      "resolution": "1920x1020",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 110.52,
+      "has_vtt": true,
+      "predicted_category": "Good",
+      "weighted_score": 7.15,
+      "correct": false,
+      "dimension_scores": {
+        "Teaching clarity": 7.6,
+        "Student engagement": 7.1,
+        "Lesson structure": 8.3,
+        "Communication": 6.8,
+        "Content quality": 8.1,
+        "Visual presentation": 3.5
+      },
+      "audio_metrics": {
+        "speaking_ratio": 0.376,
+        "speech_pace_wpm": 173.7,
+        "questions_per_minute": 2.55,
+        "greeting_detected": true,
+        "homework_or_conclusion_detected": true,
+        "snr_proxy_db": 67.9
+      },
+      "video_metrics": {
+        "mean_brightness": 86.5,
+        "dark_frame_ratio": 0.25,
+        "screen_share_or_slide_ratio": 0.0,
+        "visual_change_score": 0.536
+      }
+    },
+    {
+      "folder": "weak",
+      "expected_category": "Poor",
+      "filename": "B482 Intermediate Part  - 2026-09-02.mp4",
+      "duration_seconds": 3552.3,
+      "resolution": "1920x1080",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 157.74,
+      "has_vtt": true,
+      "predicted_category": "Good",
+      "weighted_score": 6.36,
+      "correct": false,
+      "dimension_scores": {
+        "Teaching clarity": 6.2,
+        "Student engagement": 4.4,
+        "Lesson structure": 7.6,
+        "Communication": 6.0,
+        "Content quality": 8.1,
+        "Visual presentation": 6.7
+      },
+      "audio_metrics": {
+        "speaking_ratio": 0.212,
+        "speech_pace_wpm": 162.8,
+        "questions_per_minute": 1.62,
+        "greeting_detected": false,
+        "homework_or_conclusion_detected": true,
+        "snr_proxy_db": 53.9
+      },
+      "video_metrics": {
+        "mean_brightness": 70.0,
+        "dark_frame_ratio": 0.0,
+        "screen_share_or_slide_ratio": 0.0,
+        "visual_change_score": 0.271
+      }
+    },
+    {
+      "folder": "weak",
+      "expected_category": "Poor",
+      "filename": "B558 Beginner part - 2026-09-05.mp4",
+      "duration_seconds": 2770.84,
+      "resolution": "1920x1080",
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "file_size_mb": 73.43,
+      "has_vtt": true,
+      "predicted_category": "Good",
+      "weighted_score": 7.35,
+      "correct": false,
+      "dimension_scores": {
+        "Teaching clarity": 6.8,
+        "Student engagement": 6.9,
+        "Lesson structure": 8.3,
+        "Communication": 7.6,
+        "Content quality": 8.1,
+        "Visual presentation": 6.7
+      },
+      "audio_metrics": {
+        "speaking_ratio": 0.519,
+        "speech_pace_wpm": 178.2,
+        "questions_per_minute": 4.14,
+        "greeting_detected": true,
+        "homework_or_conclusion_detected": true,
+        "snr_proxy_db": 60.8
+      },
+      "video_metrics": {
+        "mean_brightness": 66.7,
+        "dark_frame_ratio": 0.0,
+        "screen_share_or_slide_ratio": 0.0,
+        "visual_change_score": 0.521
+      }
+    }
+  ]
+}

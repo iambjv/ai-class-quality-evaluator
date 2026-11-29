@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ai-class-quality-evaluator
+    runtime: docker
+    plan: standard # 2 GB RAM recommended for faster-whisper + librosa
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PORT
+        value: "8501"
+      - key: AI_PROVIDER
+        value: "local"
+      - key: AI_PROVIDER_APPROVED
+        value: "false"
+      - key: WHISPER_MODEL_SIZE
+        value: "base"
+      - key: ALLOW_URL_INPUT
+        value: "false"
+      - key: APP_ACCESS_PASSWORD
+        sync: false # Set your access password securely in the Render dashboard

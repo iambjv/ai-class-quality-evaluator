@@ -1,0 +1,21 @@
+services:
+  evaluator:
+    build: .
+    container_name: ai-class-quality-evaluator
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - AI_PROVIDER=${AI_PROVIDER:-local}
+      - AI_PROVIDER_APPROVED=${AI_PROVIDER_APPROVED:-false}
+      - WHISPER_MODEL_SIZE=${WHISPER_MODEL_SIZE:-base}
+    volumes:
+      # Mount local code for development; data/raw is mounted read-only if needed locally
+      - ./app:/app/app
+      - ./core:/app/core
+      - ./utils:/app/utils
+      - ./tests:/app/tests
+      - ./data/metadata:/app/data/metadata
+      - ./outputs:/app/outputs
+    restart: unless-stopped
