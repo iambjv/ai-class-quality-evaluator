@@ -30,6 +30,14 @@ from utils.report_generator import generate_json_bytes, generate_pdf_bytes
 
 load_dotenv()
 
+# Ensure Streamlit Cloud Secrets are mirrored into os.environ
+try:
+    for _k, _v in st.secrets.items():
+        if isinstance(_v, (str, int, float, bool)) and _k not in os.environ:
+            os.environ[_k] = str(_v)
+except Exception:
+    pass
+
 st.set_page_config(
     page_title="AI Class Quality Evaluator",
     page_icon="🎓",
