@@ -79,7 +79,7 @@ def _get_whisper_model():
     """Lazily load and cache Faster-Whisper model."""
     from faster_whisper import WhisperModel
 
-    size = os.getenv("WHISPER_MODEL_SIZE", "base")
+    size = os.getenv("WHISPER_MODEL_SIZE", "tiny")
     device = os.getenv("WHISPER_DEVICE", "cpu")
     compute_type = os.getenv("WHISPER_COMPUTE_TYPE", "int8")
     key = (size, device, compute_type)
@@ -343,11 +343,11 @@ def analyze_audio(
     if run_transcription and not segments:
         try:
             model = _get_whisper_model()
+            model_size = os.getenv("WHISPER_MODEL_SIZE", "tiny")
             raw_segments, info = model.transcribe(
                 str(wav_path),
                 beam_size=1,
-                vad_filter=True,
-                vad_parameters={"min_silence_duration_ms": 500},
+                vad_filter=(model_size != "tiny"),
             )
             language = getattr(info, "language", None)
             for s in raw_segments:
