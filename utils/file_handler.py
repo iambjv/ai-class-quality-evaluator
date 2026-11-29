@@ -57,7 +57,7 @@ def create_session_workspace(base_dir: Optional[Path] = None) -> SessionWorkspac
     return SessionWorkspace(session_id=session_id, root_dir=root, frames_dir=frames_dir)
 
 
-def validate_filename_and_size(filename: str, size_bytes: int, max_size_mb: int = 100) -> str:
+def validate_filename_and_size(filename: str, size_bytes: int, max_size_mb: int = 500) -> str:
     """Validate file extension and size before saving."""
     if not filename:
         raise FileValidationError("No filename provided.")
@@ -81,7 +81,7 @@ def save_uploaded_bytes(
     data: bytes,
     filename: str,
     workspace: SessionWorkspace,
-    max_size_mb: int = 100,
+    max_size_mb: int = 500,
 ) -> Path:
     """Validate and save uploaded bytes into the isolated session workspace."""
     ext = validate_filename_and_size(filename, len(data), max_size_mb=max_size_mb)

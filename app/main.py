@@ -231,7 +231,7 @@ def main() -> None:
         st.subheader("Processing Settings")
         sample_interval = st.slider("Frame sample interval (sec)", 10, 120, 30, step=5)
         max_frames = st.slider("Max sampled frames", 4, 48, 20, step=2)
-        max_size_mb = int(os.getenv("MAX_UPLOAD_SIZE_MB", "100"))
+        max_size_mb = int(os.getenv("MAX_UPLOAD_SIZE_MB", "500"))
         max_dur_min = int(os.getenv("MAX_VIDEO_DURATION_MINUTES", "120"))
         st.divider()
         st.markdown(
