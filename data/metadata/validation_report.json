@@ -16,16 +16,16 @@
       "audio_sample_rate": 48000,
       "file_size_mb": 51.29,
       "has_vtt": true,
-      "predicted_category": "Good",
-      "weighted_score": 6.71,
-      "correct": false,
+      "predicted_category": "Average",
+      "weighted_score": 5.95,
+      "correct": true,
       "dimension_scores": {
-        "Teaching clarity": 6.2,
-        "Student engagement": 5.8,
-        "Lesson structure": 7.3,
+        "Teaching clarity": 6.4,
+        "Student engagement": 3.8,
+        "Lesson structure": 5.1,
         "Communication": 6.8,
         "Content quality": 8.1,
-        "Visual presentation": 6.7
+        "Visual presentation": 5.9
       },
       "audio_metrics": {
         "speaking_ratio": 0.47,
@@ -55,15 +55,15 @@
       "file_size_mb": 324.6,
       "has_vtt": true,
       "predicted_category": "Good",
-      "weighted_score": 6.95,
+      "weighted_score": 6.28,
       "correct": false,
       "dimension_scores": {
-        "Teaching clarity": 6.8,
-        "Student engagement": 7.1,
-        "Lesson structure": 7.3,
+        "Teaching clarity": 6.6,
+        "Student engagement": 5.3,
+        "Lesson structure": 6.4,
         "Communication": 6.8,
         "Content quality": 8.1,
-        "Visual presentation": 5.0
+        "Visual presentation": 3.7
       },
       "audio_metrics": {
         "speaking_ratio": 0.393,
@@ -119,15 +119,15 @@
       "file_size_mb": 217.08,
       "has_vtt": true,
       "predicted_category": "Excellent",
-      "weighted_score": 8.31,
+      "weighted_score": 8.37,
       "correct": true,
       "dimension_scores": {
-        "Teaching clarity": 6.4,
+        "Teaching clarity": 6.8,
         "Student engagement": 10.0,
-        "Lesson structure": 9.4,
+        "Lesson structure": 9.2,
         "Communication": 8.8,
         "Content quality": 8.1,
-        "Visual presentation": 7.7
+        "Visual presentation": 7.5
       },
       "audio_metrics": {
         "speaking_ratio": 0.672,
@@ -156,16 +156,16 @@
       "audio_sample_rate": 48000,
       "file_size_mb": 175.38,
       "has_vtt": true,
-      "predicted_category": "Excellent",
-      "weighted_score": 8.0,
-      "correct": true,
+      "predicted_category": "Good",
+      "weighted_score": 7.82,
+      "correct": false,
       "dimension_scores": {
-        "Teaching clarity": 6.8,
+        "Teaching clarity": 6.6,
         "Student engagement": 10.0,
-        "Lesson structure": 9.4,
+        "Lesson structure": 9.2,
         "Communication": 8.8,
         "Content quality": 8.1,
-        "Visual presentation": 3.5
+        "Visual presentation": 2.5
       },
       "audio_metrics": {
         "speaking_ratio": 0.6,
@@ -195,15 +195,15 @@
       "file_size_mb": 73.9,
       "has_vtt": true,
       "predicted_category": "Average",
-      "weighted_score": 5.94,
+      "weighted_score": 5.47,
       "correct": false,
       "dimension_scores": {
-        "Teaching clarity": 5.5,
-        "Student engagement": 4.1,
-        "Lesson structure": 7.3,
+        "Teaching clarity": 5.6,
+        "Student engagement": 2.7,
+        "Lesson structure": 6.4,
         "Communication": 6.0,
         "Content quality": 7.2,
-        "Visual presentation": 6.7
+        "Visual presentation": 5.9
       },
       "audio_metrics": {
         "speaking_ratio": 0.311,
@@ -233,15 +233,15 @@
       "file_size_mb": 124.71,
       "has_vtt": true,
       "predicted_category": "Excellent",
-      "weighted_score": 8.2,
+      "weighted_score": 8.1,
       "correct": false,
       "dimension_scores": {
-        "Teaching clarity": 6.8,
+        "Teaching clarity": 6.6,
         "Student engagement": 8.9,
-        "Lesson structure": 9.4,
+        "Lesson structure": 9.2,
         "Communication": 8.8,
         "Content quality": 8.1,
-        "Visual presentation": 7.7
+        "Visual presentation": 7.5
       },
       "audio_metrics": {
         "speaking_ratio": 0.577,
@@ -271,15 +271,15 @@
       "file_size_mb": 157.21,
       "has_vtt": true,
       "predicted_category": "Good",
-      "weighted_score": 7.3,
+      "weighted_score": 6.44,
       "correct": false,
       "dimension_scores": {
-        "Teaching clarity": 7.6,
-        "Student engagement": 7.1,
-        "Lesson structure": 8.3,
+        "Teaching clarity": 7.4,
+        "Student engagement": 5.2,
+        "Lesson structure": 6.3,
         "Communication": 6.8,
         "Content quality": 8.1,
-        "Visual presentation": 5.0
+        "Visual presentation": 3.7
       },
       "audio_metrics": {
         "speaking_ratio": 0.451,
@@ -309,15 +309,15 @@
       "file_size_mb": 110.52,
       "has_vtt": true,
       "predicted_category": "Good",
-      "weighted_score": 7.15,
+      "weighted_score": 6.54,
       "correct": false,
       "dimension_scores": {
-        "Teaching clarity": 7.6,
-        "Student engagement": 7.1,
-        "Lesson structure": 8.3,
+        "Teaching clarity": 7.4,
+        "Student engagement": 5.3,
+        "Lesson structure": 7.6,
         "Communication": 6.8,
         "Content quality": 8.1,
-        "Visual presentation": 3.5
+        "Visual presentation": 2.5
       },
       "audio_metrics": {
         "speaking_ratio": 0.376,
@@ -346,16 +346,16 @@
       "audio_sample_rate": 48000,
       "file_size_mb": 157.74,
       "has_vtt": true,
-      "predicted_category": "Good",
-      "weighted_score": 6.36,
+      "predicted_category": "Average",
+      "weighted_score": 5.65,
       "correct": false,
       "dimension_scores": {
-        "Teaching clarity": 6.2,
-        "Student engagement": 4.4,
-        "Lesson structure": 7.6,
+        "Teaching clarity": 6.0,
+        "Student engagement": 2.5,
+        "Lesson structure": 6.3,
         "Communication": 6.0,
         "Content quality": 8.1,
-        "Visual presentation": 6.7
+        "Visual presentation": 5.9
       },
       "audio_metrics": {
         "speaking_ratio": 0.212,
@@ -385,15 +385,15 @@
       "file_size_mb": 73.43,
       "has_vtt": true,
       "predicted_category": "Good",
-      "weighted_score": 7.35,
+      "weighted_score": 6.58,
       "correct": false,
       "dimension_scores": {
-        "Teaching clarity": 6.8,
-        "Student engagement": 6.9,
-        "Lesson structure": 8.3,
+        "Teaching clarity": 6.6,
+        "Student engagement": 5.2,
+        "Lesson structure": 6.3,
         "Communication": 7.6,
         "Content quality": 8.1,
-        "Visual presentation": 6.7
+        "Visual presentation": 5.9
       },
       "audio_metrics": {
         "speaking_ratio": 0.519,

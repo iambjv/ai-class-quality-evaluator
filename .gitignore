@@ -24,6 +24,8 @@ outputs/
 *.mp3
 *.vtt
 *.srt
+*.md
+!README.md
 feedbacks.pdf
 !data/metadata/*.json
 !data/metadata/*.md
@@ -31,3 +33,4 @@ feedbacks.pdf
 # OS
 .DS_Store
 Thumbs.db
+*.md

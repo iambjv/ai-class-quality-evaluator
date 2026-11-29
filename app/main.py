@@ -241,12 +241,28 @@ def main() -> None:
         type=["mp4", "mov", "mkv", "avi", "webm", "wav", "mp3"],
     )
 
+    current_upload_key = f"{uploaded.name}:{uploaded.size}" if uploaded is not None else None
+    if current_upload_key != st.session_state.get("last_upload_key"):
+        st.session_state["last_upload_key"] = current_upload_key
+        st.session_state.pop("last_report", None)
+
     allow_url = os.getenv("ALLOW_URL_INPUT", "false").lower() == "true"
     url_input = ""
     if allow_url:
         url_input = st.text_input("Or provide a permitted HTTPS recording URL")
 
-    if st.button("Evaluate Class Recording", type="primary", disabled=(uploaded is None and not url_input.strip())):
+    btn_col1, btn_col2 = st.columns([2, 1])
+    evaluate_clicked = btn_col1.button(
+        "Evaluate Class Recording",
+        type="primary",
+        disabled=(uploaded is None and not url_input.strip()),
+    )
+    if "last_report" in st.session_state and btn_col2.button("Clear Results"):
+        st.session_state.pop("last_report", None)
+        st.rerun()
+
+    if evaluate_clicked:
+        st.session_state.pop("last_report", None)
         # 2. Processing Status
         st.header("2. Processing Status")
         progress_bar = st.progress(0.0)

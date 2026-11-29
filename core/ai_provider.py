@@ -72,49 +72,53 @@ class LocalRubricProvider(BaseAIProvider):
                 )
             )
         else:
-            clarity_score = 4.2
+            clarity_score = 3.2
             ev: List[str] = []
             ts: List[str] = []
             recs: List[str] = []
 
             wpm = audio.speech_pace_wpm
             if 110 <= wpm <= 165:
-                clarity_score += 1.8
+                clarity_score += 2.2
                 ev.append(f"Measured speech pace is {wpm} WPM (well-paced for online instruction).")
             elif 165 < wpm <= 180 or 85 <= wpm < 110:
-                clarity_score += 1.0
+                clarity_score += 1.2
                 ev.append(f"Measured speech pace is {wpm} WPM (slightly {'fast' if wpm > 165 else 'slow'}).")
                 recs.append("Aim for a steady 115-160 WPM pace with brief pauses after key concepts.")
             elif wpm > 0:
-                clarity_score -= 0.4
+                clarity_score += 0.2
                 ev.append(f"Measured speech pace is {wpm} WPM (fast or uneven pacing).")
                 recs.append("Slow down slightly and break explanations into shorter sentences.")
 
             if audio.snr_proxy_db is not None:
                 if audio.snr_proxy_db >= 65.0:
-                    clarity_score += 1.4
+                    clarity_score += 1.6
                     ev.append(f"Clean speech-to-background ratio (~{audio.snr_proxy_db} dB SNR proxy).")
                 elif audio.snr_proxy_db >= 56.0:
-                    clarity_score += 0.6
+                    clarity_score += 0.8
                     ev.append(f"Moderate audio clarity (~{audio.snr_proxy_db} dB SNR proxy).")
                 else:
                     clarity_score -= 0.8
                     ev.append(f"Lower speech-to-noise ratio (~{audio.snr_proxy_db} dB SNR proxy).")
                     recs.append("Use a headset microphone or reduce background noise to improve clarity.")
 
-            if audio.short_pauses_count >= 10:
-                clarity_score += 0.8
+            if audio.short_pauses_count >= 15:
+                clarity_score += 1.2
                 ev.append(f"Observed {audio.short_pauses_count} short pedagogical pauses (1-4s) supporting comprehension.")
+            elif audio.short_pauses_count >= 5:
+                clarity_score += 0.5
+                ev.append(f"Observed {audio.short_pauses_count} short pauses (1-4s).")
+
             if audio.long_dead_air_count > 5:
-                clarity_score -= 1.0
+                clarity_score -= 1.2
                 ev.append(f"Detected {audio.long_dead_air_count} prolonged silent gaps (>10s).")
                 recs.append("Minimize prolonged unannounced silences by narrating transitions or activities.")
 
             if audio.structure_cues_count >= 12:
-                clarity_score += 1.2
+                clarity_score += 1.4
                 ev.append(f"Detected {audio.structure_cues_count} structured explanation/example cues.")
             elif audio.structure_cues_count >= 4:
-                clarity_score += 0.5
+                clarity_score += 0.6
                 ev.append(f"Detected {audio.structure_cues_count} explanation/example cues.")
             else:
                 recs.append("Use explicit step-by-step signposting and concrete examples when introducing topics.")
@@ -152,26 +156,26 @@ class LocalRubricProvider(BaseAIProvider):
                 )
             )
         else:
-            eng_score = 3.2
+            eng_score = 2.2
             ev = []
             ts = [e["time_str"] for e in audio.evidence_timestamps if e["type"] == "question"]
             recs = []
 
             qpm = audio.questions_per_minute
             if qpm >= 4.0:
-                eng_score += 2.6
+                eng_score += 2.8
                 ev.append(f"High questioning frequency ({audio.question_count} questions, {qpm}/min).")
             elif qpm >= 2.5:
-                eng_score += 1.5
+                eng_score += 1.4
                 ev.append(f"Moderate questioning frequency ({audio.question_count} questions, {qpm}/min).")
                 recs.append("Increase check-in questions and invite individual students to respond.")
             else:
-                eng_score += 0.4
+                eng_score += 0.3
                 ev.append(f"Low question frequency ({audio.question_count} questions, {qpm}/min).")
                 recs.append("Ask targeted questions throughout the lesson rather than lecturing continuously.")
 
             if audio.interactive_prompts_count >= 25:
-                eng_score += 1.4
+                eng_score += 1.5
                 ev.append(f"Frequent interactive/inclusive prompts ({audio.interactive_prompts_count} instances).")
             elif audio.interactive_prompts_count >= 10:
                 eng_score += 0.7
@@ -181,25 +185,27 @@ class LocalRubricProvider(BaseAIProvider):
 
             # Early rapport building (within first 45s vs delayed vs absent)
             if audio.greeting_detected and (audio.greeting_timestamp or 999.0) <= 45.0:
-                eng_score += 1.4
+                eng_score += 1.8
                 g_ts = format_timestamp(audio.greeting_timestamp or 0.0)
                 ts.append(g_ts)
                 ev.append(f"Prompt opening greeting and rapport building at {g_ts}.")
-            elif audio.greeting_detected:
+            elif audio.greeting_detected and (audio.greeting_timestamp or 999.0) <= 90.0:
                 eng_score += 0.4
                 g_ts = format_timestamp(audio.greeting_timestamp or 0.0)
                 ts.append(g_ts)
                 ev.append(f"Delayed opening greeting observed at {g_ts}.")
                 recs.append("Begin greeting students and building rapport within the first minute.")
             else:
-                recs.append("Begin the session with a warm greeting and brief rapport check-in.")
+                eng_score -= 0.5
+                ev.append("Opening greeting/rapport was absent or delayed past 90 seconds.")
+                recs.append("Begin the session promptly with a warm greeting and brief rapport check-in.")
 
             # Active speaking balance
             if audio.speaking_ratio >= 0.55:
-                eng_score += 1.0
+                eng_score += 1.4
                 ev.append(f"Active verbal engagement ({audio.speaking_ratio * 100:.0f}% active speech).")
-            elif audio.speaking_ratio < 0.35:
-                eng_score -= 0.5
+            elif audio.speaking_ratio < 0.40:
+                eng_score -= 0.8
                 ev.append(f"Low active speech ratio ({audio.speaking_ratio * 100:.0f}%).")
 
             if audio.speaker_turn_count and audio.unique_speakers_count and audio.unique_speakers_count >= 6:
@@ -238,28 +244,29 @@ class LocalRubricProvider(BaseAIProvider):
                 )
             )
         else:
-            struct_score = 3.8
+            struct_score = 2.6
             ev = []
             ts = []
             recs = []
 
             if audio.greeting_detected and (audio.greeting_timestamp or 999.0) <= 45.0:
-                struct_score += 1.8
+                struct_score += 2.4
                 g_ts = format_timestamp(audio.greeting_timestamp or 0.0)
                 ts.append(g_ts)
                 ev.append(f"Prompt structured opening detected at {g_ts}.")
-            elif audio.greeting_detected:
-                struct_score += 0.7
+            elif audio.greeting_detected and (audio.greeting_timestamp or 999.0) <= 90.0:
+                struct_score += 0.8
                 g_ts = format_timestamp(audio.greeting_timestamp or 0.0)
                 ts.append(g_ts)
                 ev.append(f"Opening greeting occurred late ({g_ts}); intro/rapport could start earlier.")
                 recs.append("Start promptly with a welcome, new-joiner introduction, and lesson agenda.")
             else:
-                ev.append("No clear opening greeting or introduction detected in the first 3 minutes.")
+                struct_score -= 0.5
+                ev.append("No prompt opening greeting or introduction detected in the first 90 seconds.")
                 recs.append("Start with a clear welcome, introduction for new joiners, and lesson agenda.")
 
             if audio.structure_cues_count >= 15:
-                struct_score += 2.0
+                struct_score += 2.2
                 ev.append(f"Strong instructional signposting ({audio.structure_cues_count} structure/example cues).")
             elif audio.structure_cues_count >= 6:
                 struct_score += 1.0
@@ -268,7 +275,7 @@ class LocalRubricProvider(BaseAIProvider):
                 recs.append("Use explicit transitions between recap, concept explanation, and practice.")
 
             if audio.homework_or_conclusion_detected:
-                struct_score += 1.8
+                struct_score += 2.0
                 c_ts = format_timestamp(audio.conclusion_timestamp or audio.duration_seconds)
                 ts.append(c_ts)
                 ev.append(f"Closing summary or homework assignment detected at {c_ts}.")
@@ -419,28 +426,28 @@ class LocalRubricProvider(BaseAIProvider):
                 )
             )
         else:
-            vis_score = 4.5
+            vis_score = 3.5
             ev = []
             ts = [e["time_str"] for e in video.evidence_timestamps]
             recs = []
 
-            if video.dark_frame_ratio >= 0.25:
-                vis_score -= 2.0
+            if video.dark_frame_ratio >= 0.20:
+                vis_score -= 2.2
                 ev.append(f"Frequent dark/camera-off frames ({video.dark_frame_ratio * 100:.0f}% of sampled frames).")
                 recs.append("Keep camera on and ensure adequate front lighting throughout the class.")
             elif video.mean_brightness < 60.0:
-                vis_score -= 0.5
+                vis_score -= 1.0
                 ev.append(f"Dim lighting detected (mean brightness {video.mean_brightness}/255).")
                 recs.append("Sit in a well-lit space so students can clearly see the instructor.")
             elif video.mean_brightness >= 75.0:
-                vis_score += 2.2
+                vis_score += 2.8
                 ev.append(f"Bright, clear lighting and camera visibility (mean brightness {video.mean_brightness}/255).")
             else:
                 vis_score += 1.2
                 ev.append(f"Adequate lighting and camera visibility (mean brightness {video.mean_brightness}/255).")
 
             if video.screen_share_or_slide_ratio >= 0.15:
-                vis_score += 1.8
+                vis_score += 2.0
                 ev.append(
                     f"Educational slides/screen-sharing observed in {video.screen_share_or_slide_ratio * 100:.0f}% of sampled frames."
                 )
@@ -448,7 +455,7 @@ class LocalRubricProvider(BaseAIProvider):
                 recs.append("Use screen-sharing, slides, or visual demonstrations to reinforce verbal explanations.")
 
             if video.visual_change_score >= 0.20:
-                vis_score += 1.0
+                vis_score += 1.2
                 ev.append(f"Visual presentation evolves across the session (change index {video.visual_change_score}).")
 
             score = _clamp_score(vis_score)
