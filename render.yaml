@@ -2,7 +2,7 @@ services:
   - type: web
     name: ai-class-quality-evaluator
     runtime: docker
-    plan: standard # 2 GB RAM recommended for faster-whisper + librosa
+    plan: free # Free tier (no card required; use WHISPER_MODEL_SIZE=tiny)
     healthCheckPath: /_stcore/health
     envVars:
       - key: PORT
@@ -12,7 +12,7 @@ services:
       - key: AI_PROVIDER_APPROVED
         value: "false"
       - key: WHISPER_MODEL_SIZE
-        value: "base"
+        value: "tiny"
       - key: ALLOW_URL_INPUT
         value: "false"
       - key: APP_ACCESS_PASSWORD
