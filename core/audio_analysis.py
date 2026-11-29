@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
+import gc
 import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-import librosa
 import numpy as np
 import soundfile as sf
 
@@ -98,6 +98,18 @@ def format_timestamp(seconds: float) -> str:
     return f"{mins:02d}:{secs:02d}"
 
 
+def _compute_rms_frames(mono: np.ndarray, frame_length: int = 2048, hop_length: int = 512) -> np.ndarray:
+    """Compute per-frame RMS energy using pure NumPy (avoids librosa/numba memory overhead)."""
+    if len(mono) < frame_length:
+        if len(mono) == 0:
+            return np.array([], dtype=np.float32)
+        return np.array([float(np.sqrt(np.mean(np.square(mono))))], dtype=np.float32)
+    num_frames = 1 + (len(mono) - frame_length) // hop_length
+    strides = (mono.strides[0] * hop_length, mono.strides[0])
+    frames = np.lib.stride_tricks.as_strided(mono, shape=(num_frames, frame_length), strides=strides)
+    return np.sqrt(np.mean(np.square(frames), axis=1)).astype(np.float32)
+
+
 def _analyze_acoustics(wav_path: Path) -> Tuple[float, float, float, int, int, float, float, Optional[float]]:
     """Measure speaking/silence, pause distribution, energy dynamics, and SNR proxy in low-memory chunks."""
     info = sf.info(str(wav_path))
@@ -118,7 +130,7 @@ def _analyze_acoustics(wav_path: Path) -> Tuple[float, float, float, int, int, f
         if len(mono) == 0:
             continue
         peak_amp = max(peak_amp, float(np.max(np.abs(mono))))
-        block_rms = librosa.feature.rms(y=mono, frame_length=frame_len, hop_length=hop, center=False)[0]
+        block_rms = _compute_rms_frames(mono, frame_length=frame_len, hop_length=hop)
         if len(block_rms) > 0:
             rms_chunks.append(block_rms)
 
@@ -342,6 +354,7 @@ def analyze_audio(
                 txt = (s.text or "").strip()
                 if txt:
                     segments.append(TranscriptSegment(start=float(s.start), end=float(s.end), text=txt))
+            gc.collect()
         except Exception as exc:  # pragma: no cover - defensive runtime fallback
             limitations.append(f"Local speech transcription failed: {exc}")
 
